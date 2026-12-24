@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "./marker.css" layer(components);
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-room: var(--c-room);
+  --color-glass: var(--c-glass);
+  --color-chair: var(--c-chair);
+  --font-sans: var(--font-text), Georgia, serif;
+  --font-hand-me: var(--font-me), cursive;
+  --font-hand-tall: var(--font-tall), cursive;
+  --font-hand-small: var(--font-small), cursive;
+  --font-hand-dog: var(--font-dog), cursive;
+}
+
+@theme {
+  /* Where the links appear and the columns stop stacking. */
+  --breakpoint-wide: 56.3125rem;
+
+  /* Page edges, and the space above a section. */
+  --spacing-gutter: clamp(20px, 4.4vw, 80px);
+  --spacing-gap: clamp(72px, 8vw, 140px);
+
+  --text-fine: 17px;
+  --text-fine--line-height: 1.45;
+}
+
+/* The part of a photo you can see once it's cropped. Registered, so names can stay inside it. */
+@property --from-left {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --to-right {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 9999px;
+}
+@property --from-top {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --to-bottom {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 9999px;
+}
+
+@layer base {
+  html {
+    background: var(--c-room);
+    --line: var(--line-ink);
+  }
+  body {
+    position: relative;
+    overflow-x: clip;
+    background: #ffffff;
+    color: var(--c-room);
+    font-family: var(--font-sans);
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  p,
+  li,
+  h1,
+  h2,
+  h3 {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* The page stays put behind the open menu. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

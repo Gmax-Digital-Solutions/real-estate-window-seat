@@ -1,0 +1,3 @@
+* text=auto
+# Windows needs its own line endings here.
+*.cmd text eol=crlf
